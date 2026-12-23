@@ -1,75 +1,48 @@
 ---
-import Icon from './Icon.astro';
-
-const currentYear = new Date().getFullYear();
+import { contacts } from '../data/site';
 ---
 
-<footer>
-	<div class="group">
-		<p>
-			Designed & Developed in Portland with <a href="https://astro.build/">Astro</a>
-			<Icon icon="rocket-launch" size="1.2em" />
-		</p>
-		<p>&copy; {currentYear} Mara Pascal</p>
+<footer id="contact">
+	<div class="wrapper">
+		<h2>Contact</h2>
+		<dl>
+			{
+				contacts.map(({ label, value, href }) => (
+					<div>
+						<dt>{label}</dt>
+						<dd>
+							<a href={href}>{value}</a>
+						</dd>
+					</div>
+				))
+			}
+		</dl>
 	</div>
-	<p class="socials">
-		<a href="https://twitter.com/me"> Twitter</a>
-		<a href="https://github.com/me"> GitHub</a>
-		<a href="https://codepen.io/me"> CodePen</a>
-	</p>
 </footer>
+
 <style>
 	footer {
-		display: flex;
-		flex-direction: column;
-		gap: 3rem;
-		margin-top: auto;
-		padding: 3rem 2rem 3rem;
-		text-align: center;
-		color: var(--gray-400);
-		font-size: var(--text-sm);
+		margin-top: 5rem;
+		padding-block: 3rem;
+		border-top: 1px solid var(--line);
+		background: var(--bg);
 	}
-
-	footer a {
-		color: var(--gray-400);
-		text-decoration: 1px solid underline transparent;
-		text-underline-offset: 0.25em;
-		transition: text-decoration-color var(--theme-transition);
+	dl {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+		gap: 1.25rem 2rem;
+		margin: 1.5rem 0 0;
 	}
-
-	footer a:hover,
-	footer a:focus {
-		text-decoration-color: currentColor;
+	dt {
+		color: var(--muted);
+		font-size: 0.9rem;
 	}
-
-	.group {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
+	dd {
+		margin: 0;
 	}
-
-	.socials {
-		display: flex;
-		justify-content: center;
-		gap: 1rem;
-		flex-wrap: wrap;
-	}
-
-	@media (min-width: 50em) {
-		footer {
-			flex-direction: row;
-			justify-content: space-between;
-			padding: 2.5rem 5rem;
-		}
-
-		.group {
-			flex-direction: row;
-			gap: 1rem;
-			flex-wrap: wrap;
-		}
-
-		.socials {
-			justify-content: flex-end;
-		}
+	a {
+		display: inline-block;
+		padding-block: 0.35rem;
+		overflow-wrap: anywhere;
 	}
 </style>

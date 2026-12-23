@@ -1,54 +1,60 @@
 ---
-interface Props {
-	title: string;
-	tagline?: string;
-	align?: 'start' | 'center';
-}
-
-const { align = 'center', tagline, title } = Astro.props;
+import { Image } from 'astro:assets';
+import photo from '../assets/marrandr_profil.png';
+import { site } from '../data/site';
 ---
 
-<div class:list={['hero stack gap-4', align]}>
-	<div class="stack gap-2">
-		<h1 class="title">{title}</h1>
-		{tagline && <p class="tagline">{tagline}</p>}
+<section class="hero">
+	<div>
+		<h1>{site.name}</h1>
+		<p class="role">{site.role}</p>
+		<p class="intro">J’ai terminé le tronc commun. Voici les projets que j’y ai réalisés.</p>
+		<a class="button" href="#projets">Voir les projets</a>
 	</div>
-	<slot />
-</div>
+	<Image
+		src={photo}
+		alt={`Portrait de ${site.name}`}
+		width={288}
+		height={288}
+		loading="eager"
+		fetchpriority="high"
+	/>
+</section>
 
 <style>
 	.hero {
-		font-size: var(--text-lg);
-		text-align: center;
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		gap: 2.5rem 4rem;
+		padding-block: clamp(2.5rem, 8vw, 6rem);
 	}
-
-	.title,
-	.tagline {
-		max-width: 37ch;
-		margin-inline: auto;
+	h1 {
+		font-size: clamp(2.25rem, 8vw, 4.25rem);
 	}
-
-	.title {
-		font-size: var(--text-3xl);
-		color: var(--gray-0);
+	.role {
+		margin-top: 1rem;
+		color: var(--accent);
+		font-family: var(--font-mono);
+		font-size: clamp(1rem, 2.5vw, 1.2rem);
 	}
-
-	@media (min-width: 50em) {
+	.intro {
+		max-width: 38ch;
+		margin-block: 1rem 2rem;
+		font-size: 1.15rem;
+	}
+	img {
+		width: clamp(9rem, 26vw, 18rem);
+		height: auto;
+		border: 1px solid var(--line-strong);
+		border-radius: var(--radius);
+	}
+	@media (max-width: 40rem) {
 		.hero {
-			font-size: var(--text-xl);
+			grid-template-columns: 1fr;
 		}
-
-		.start {
-			text-align: start;
-		}
-
-		.start .title,
-		.start .tagline {
-			margin-inline: unset;
-		}
-
-		.title {
-			font-size: var(--text-5xl);
+		img {
+			grid-row: 1;
 		}
 	}
 </style>

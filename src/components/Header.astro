@@ -1,0 +1,47 @@
+---
+import { site } from '../data/site';
+import { withBase } from '../utils/url';
+---
+
+<header>
+	<div class="wrapper bar">
+		<a class="name" href={withBase()}>{site.name}</a>
+		<nav aria-label="Navigation principale">
+			<a href={withBase('#projets')}>Projets</a>
+			<a href="#contact">Contact</a>
+		</nav>
+	</div>
+</header>
+
+<style>
+	header {
+		border-bottom: 1px solid var(--line);
+		background: var(--bg);
+	}
+	.bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0 1.5rem;
+		padding-block: 0.5rem;
+	}
+	nav {
+		display: flex;
+		gap: 1.25rem;
+	}
+	a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		color: var(--text);
+		text-decoration: none;
+	}
+	a:hover {
+		color: var(--accent);
+	}
+	.name {
+		font-family: var(--font-mono);
+		font-weight: 700;
+	}
+</style>

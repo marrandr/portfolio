@@ -1,0 +1,120 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { withBase } from '../utils/url';
+
+interface Props {
+	project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, category, summary, stack, featured } = project.data;
+---
+
+<article class:list={['ticket', { featured }]}>
+	<div class="head">
+		<p class="category">{category}</p>
+		<h3>{title}</h3>
+	</div>
+	<div class="seam"></div>
+	<div class="body">
+		<p>{summary}</p>
+		{
+			stack.length > 0 && (
+				<ul class="tags" aria-label="Stack">
+					{stack.map((item) => (
+						<li>{item}</li>
+					))}
+				</ul>
+			)
+		}
+		<a href={withBase(`projects/${project.id}/`)}>
+			Voir le projet<span class="visually-hidden"> {title}</span>
+		</a>
+	</div>
+</article>
+
+<style>
+	.ticket {
+		--notch: 0.6rem;
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		border: 1px solid var(--line-strong);
+		border-radius: var(--radius);
+		background: var(--surface);
+	}
+	.head {
+		padding: 1.5rem 1.5rem 1.25rem;
+	}
+	.category {
+		margin-bottom: 0.4rem;
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+	h3 {
+		font-size: 1.35rem;
+	}
+	/* Ligne de perforation, avec une encoche de chaque côté */
+	.seam {
+		position: relative;
+		border-top: 2px dashed var(--line-strong);
+	}
+	.body {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 1.25rem;
+		padding: 1.5rem;
+	}
+	.seam::before,
+	.seam::after {
+		content: '';
+		position: absolute;
+		top: calc(var(--notch) * -1 - 1px);
+		width: calc(var(--notch) * 2);
+		height: calc(var(--notch) * 2);
+		border: 1px solid var(--line-strong);
+		border-radius: 50%;
+		background: var(--bg);
+	}
+	.seam::before {
+		left: calc(var(--notch) * -1 - 1px);
+		clip-path: inset(0 0 0 50%);
+	}
+	.seam::after {
+		right: calc(var(--notch) * -1 - 1px);
+		clip-path: inset(0 50% 0 0);
+	}
+	a {
+		align-self: flex-start;
+		margin-top: auto;
+		padding-block: 0.5rem;
+		font-weight: 600;
+	}
+	/* Toute la carte est cliquable, avec un seul lien au clavier */
+	a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+	.ticket:hover {
+		border-color: var(--accent);
+	}
+	.featured {
+		border-color: var(--accent);
+		background: var(--surface-strong);
+	}
+	.featured h3 {
+		font-size: clamp(1.35rem, 4vw, 1.9rem);
+	}
+	.featured p:not(.category) {
+		font-size: 1.1rem;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.ticket {
+			transition: border-color 150ms;
+		}
+	}
+</style>

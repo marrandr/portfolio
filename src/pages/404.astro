@@ -1,8 +1,24 @@
 ---
-import Hero from '../components/Hero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/url';
 ---
 
-<BaseLayout title="Not Found" description="404 Error — this page was not found">
-	<Hero title="Page Not Found" tagline="Not found" />
+<BaseLayout title="Page introuvable" description="Cette page n’existe pas.">
+	<section>
+		<h1>Page introuvable</h1>
+		<p>Cette adresse ne correspond à aucune page du site.</p>
+		<a class="button" href={withBase()}>Retour à l’accueil</a>
+	</section>
 </BaseLayout>
+
+<style>
+	section {
+		padding-block: 5rem 2rem;
+	}
+	h1 {
+		font-size: clamp(1.9rem, 6vw, 3.25rem);
+	}
+	p {
+		margin-block: 1rem 2rem;
+	}
+</style>
