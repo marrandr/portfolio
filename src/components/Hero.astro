@@ -4,57 +4,71 @@ import photo from '../assets/marrandr_profil.png';
 import { site } from '../data/site';
 ---
 
-<section class="hero">
-	<div>
+<section>
+	<div class="wrapper hero">
 		<h1>{site.name}</h1>
-		<p class="role">{site.role}</p>
-		<p class="intro">J’ai terminé le tronc commun. Voici les projets que j’y ai réalisés.</p>
-		<a class="button" href="#projets">Voir les projets</a>
+		<div class="text">
+			<p class="role">{site.role}</p>
+			<p>J’ai terminé le tronc commun. Voici les projets que j’y ai réalisés.</p>
+			<a class="button" href="#projets">Voir les projets</a>
+		</div>
+		<Image
+			src={photo}
+			alt={`Portrait de ${site.name}`}
+			width={288}
+			height={288}
+			loading="eager"
+			fetchpriority="high"
+		/>
 	</div>
-	<Image
-		src={photo}
-		alt={`Portrait de ${site.name}`}
-		width={288}
-		height={288}
-		loading="eager"
-		fetchpriority="high"
-	/>
 </section>
 
 <style>
+	section {
+		background: var(--sky);
+		color: var(--deep);
+	}
 	.hero {
 		display: grid;
-		grid-template-columns: 1fr auto;
-		align-items: center;
-		gap: 2.5rem 4rem;
-		padding-block: clamp(2.5rem, 8vw, 6rem);
+		gap: 2rem;
+		padding-top: clamp(2rem, 6vw, 4rem);
 	}
 	h1 {
-		font-size: clamp(2.25rem, 8vw, 4.25rem);
+		font-size: clamp(2.6rem, 12.2vw, 9.5rem);
+		line-height: 0.95;
+		letter-spacing: -0.03em;
+	}
+	.text {
+		max-width: 36rem;
+		font-size: 1.25rem;
 	}
 	.role {
-		margin-top: 1rem;
-		color: var(--accent);
-		font-family: var(--font-mono);
-		font-size: clamp(1rem, 2.5vw, 1.2rem);
+		margin-bottom: 0.75rem;
+		font-weight: 700;
 	}
-	.intro {
-		max-width: 38ch;
-		margin-block: 1rem 2rem;
-		font-size: 1.15rem;
+	.button {
+		margin-block: 1.75rem 0;
 	}
+	/* Portrait teinté en bleu, posé sur le bord de la section */
 	img {
-		width: clamp(9rem, 26vw, 18rem);
+		width: min(18rem, 70vw);
 		height: auto;
-		border: 1px solid var(--line-strong);
-		border-radius: var(--radius);
+		filter: grayscale(1) contrast(1.1);
+		mix-blend-mode: multiply;
 	}
-	@media (max-width: 40rem) {
+	@media (min-width: 48rem) {
 		.hero {
-			grid-template-columns: 1fr;
+			grid-template-columns: 1fr auto;
+			column-gap: 4rem;
+		}
+		h1 {
+			grid-column: 1 / -1;
+		}
+		.text {
+			padding-bottom: 3.5rem;
 		}
 		img {
-			grid-row: 1;
+			align-self: end;
 		}
 	}
 </style>

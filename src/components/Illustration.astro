@@ -1,0 +1,124 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FtIrc from './illustrations/FtIrc.astro';
+import Inception from './illustrations/Inception.astro';
+import Minishell from './illustrations/Minishell.astro';
+import Philosophers from './illustrations/Philosophers.astro';
+import PushSwap from './illustrations/PushSwap.astro';
+
+interface Props {
+	name: NonNullable<CollectionEntry<'projects'>['data']['illustration']>;
+	caption?: string;
+}
+
+const drawings = {
+	inception: Inception,
+	'ft-irc': FtIrc,
+	minishell: Minishell,
+	'push-swap': PushSwap,
+	philosophers: Philosophers,
+};
+
+const { name, caption } = Astro.props;
+const Drawing = drawings[name];
+---
+
+<figure>
+	<Drawing />
+	{caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+	figure {
+		margin: 0;
+	}
+	figcaption {
+		max-width: 48ch;
+		margin-top: 1.25rem;
+		color: var(--muted);
+	}
+	/* Vocabulaire commun aux schémas : blanc pour la structure, jaune pour ce qui circule */
+	figure :global(svg) {
+		display: block;
+		width: 100%;
+		height: auto;
+		font-family: var(--font);
+		font-size: 19px;
+	}
+	figure :global(text) {
+		fill: var(--text);
+		text-anchor: middle;
+	}
+	figure :global(.start) {
+		text-anchor: start;
+	}
+	figure :global(.end) {
+		text-anchor: end;
+	}
+	figure :global(.strong) {
+		font-weight: 700;
+	}
+	figure :global(.big) {
+		font-size: 24px;
+	}
+	figure :global(.code) {
+		font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+		font-size: 24px;
+	}
+	figure :global(.soft) {
+		fill: var(--muted);
+	}
+	figure :global(.hot-text) {
+		fill: var(--accent);
+	}
+	figure :global(.on-hot) {
+		fill: var(--bg);
+	}
+	figure :global(.box) {
+		fill: rgb(255 255 255 / 10%);
+		stroke: var(--text);
+		stroke-width: 2;
+	}
+	figure :global(.zone) {
+		fill: none;
+		stroke: var(--muted);
+		stroke-width: 2;
+		stroke-dasharray: 3 7;
+		stroke-linecap: round;
+	}
+	figure :global(.line) {
+		fill: none;
+		stroke: var(--text);
+		stroke-width: 2;
+	}
+	figure :global(.dashed) {
+		stroke: var(--muted);
+		stroke-dasharray: 3 7;
+		stroke-linecap: round;
+	}
+	figure :global(.hot) {
+		fill: none;
+		stroke: var(--accent);
+		stroke-width: 3;
+	}
+	figure :global(.tip),
+	figure :global(.solid-hot) {
+		fill: var(--accent);
+	}
+	figure :global(.solid) {
+		fill: var(--text);
+	}
+	figure :global(.seat) {
+		fill: var(--bg);
+		stroke: var(--text);
+		stroke-width: 2;
+	}
+	figure :global(.fork) {
+		stroke: var(--muted);
+		stroke-width: 6;
+		stroke-linecap: round;
+	}
+	figure :global(.held) {
+		stroke: var(--accent);
+	}
+</style>

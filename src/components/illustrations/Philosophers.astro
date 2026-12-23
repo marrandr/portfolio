@@ -1,0 +1,43 @@
+---
+const center = { x: 240, y: 200 };
+const at = (radius: number, degrees: number) => {
+	const angle = ((degrees - 90) * Math.PI) / 180;
+	return {
+		x: Math.round(center.x + radius * Math.cos(angle)),
+		y: Math.round(center.y + radius * Math.sin(angle)),
+	};
+};
+// Les philosophes 0 et 2 mangent : ils tiennent chacun leurs deux fourchettes.
+const philosophers = [0, 1, 2, 3, 4].map((i) => ({
+	...at(150, i * 72),
+	eating: i === 0 || i === 2,
+}));
+// Une fourchette tenue se rapproche de celui qui mange ; la dernière reste libre.
+const forks = [
+	{ angle: 24, held: true },
+	{ angle: 120, held: true },
+	{ angle: 168, held: true },
+	{ angle: 252, held: false },
+	{ angle: 336, held: true },
+].map(({ angle, held }) => ({ held, from: at(62, angle), to: at(94, angle) }));
+---
+
+<svg viewBox="0 4 480 364" role="img" aria-label="Cinq philosophes autour d'une table et cinq fourchettes. Deux philosophes non voisins mangent avec deux fourchettes chacun, les trois autres attendent.">
+	<circle class="box" cx={center.x} cy={center.y} r="102"></circle>
+	{
+		forks.map(({ held, from, to }) => (
+			<line class={held ? 'fork held' : 'fork'} x1={from.x} y1={from.y} x2={to.x} y2={to.y} />
+		))
+	}
+	{
+		philosophers.map(({ x, y, eating }) => (
+			<g>
+				<circle class={eating ? 'solid-hot' : 'seat'} cx={x} cy={y} r="42" />
+				<text class={eating ? 'on-hot strong' : ''} x={x} y={y + 6}>
+					{eating ? 'mange' : 'attend'}
+				</text>
+			</g>
+		))
+	}
+	<text class="soft" x={center.x} y={center.y + 6}>5 mutex</text>
+</svg>

@@ -12,13 +12,19 @@ const projects = defineCollection({
 		summary: z.string(),
 		stack: z.array(z.string()),
 		skills: z.array(z.string()),
+		/** Schéma affiché à la place de l'emplacement vidéo (voir `Illustration.astro`). */
+		illustration: z
+			.enum(['inception', 'ft-irc', 'minishell', 'push-swap', 'philosophers'])
+			.optional(),
+		/** Ce que le projet a appris, affiché sous le schéma. */
+		caption: z.string().optional(),
 		/** Chemin relatif à `public/`, par exemple `videos/push-swap.mp4`. */
 		video: z.string().optional(),
 		/** Chemin relatif à `public/`, par exemple `videos/push-swap.jpg`. */
 		poster: z.string().optional(),
 		repo: z.url().optional(),
 		demo: z.url().optional(),
-		/** Carte plus large que les autres sur l'accueil. */
+		/** Projet affiché en plus grand sur l'accueil. */
 		featured: z.boolean().default(false),
 	}),
 });

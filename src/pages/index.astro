@@ -5,52 +5,13 @@ import ProjectCard from '../components/ProjectCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const last = Math.max(projects.length - 1, 1);
 ---
 
 <BaseLayout>
 	<Hero />
 	<section id="projets" aria-labelledby="titre-projets">
-		<h2 id="titre-projets">Projets</h2>
-		<ul class="grid">
-			{
-				projects.map((project) => (
-					<li class:list={{ wide: project.data.featured }}>
-						<ProjectCard project={project} />
-					</li>
-				))
-			}
-		</ul>
+		<h2 id="titre-projets" class="visually-hidden">Projets</h2>
+		{projects.map((project, i) => <ProjectCard project={project} depth={(i / last) * 0.85} />)}
 	</section>
 </BaseLayout>
-
-<style>
-	.grid {
-		display: grid;
-		gap: 1.5rem;
-		margin: 1.5rem 0 0;
-		padding: 0;
-		list-style: none;
-	}
-	.grid > li {
-		min-width: 0;
-	}
-	@media (min-width: 42rem) {
-		.grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-		.wide {
-			grid-column: span 2;
-		}
-	}
-	/* Sur deux colonnes, évite un trou à côté de la carte qui précède la carte large */
-	@media (min-width: 42rem) and (max-width: 63.99rem) {
-		.grid > li:nth-child(odd):has(+ .wide) {
-			grid-column: span 2;
-		}
-	}
-	@media (min-width: 64rem) {
-		.grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
-	}
-</style>

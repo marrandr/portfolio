@@ -24,7 +24,12 @@ const { title, video, poster } = Astro.props;
 				<a href={withBase(video)}>Télécharger la vidéo</a>
 			</video>
 		) : (
-			<p>Démo vidéo à venir</p>
+			<p>
+				<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+					<path d="M10 5 34 20 10 35z" />
+				</svg>
+				Démo vidéo à venir
+			</p>
 		)
 	}
 </div>
@@ -35,12 +40,7 @@ const { title, video, poster } = Astro.props;
 		place-items: center;
 		aspect-ratio: 16 / 9;
 		overflow: hidden;
-		border: 1px solid var(--line-strong);
-		border-radius: var(--radius);
-		background: var(--surface);
-	}
-	.slot:has(p) {
-		border-style: dashed;
+		background: rgb(255 255 255 / 9%);
 	}
 	video {
 		width: 100%;
@@ -49,7 +49,15 @@ const { title, video, poster } = Astro.props;
 		background: #000;
 	}
 	p {
+		display: grid;
+		justify-items: center;
+		gap: 0.9rem;
 		color: var(--muted);
-		font-family: var(--font-mono);
+	}
+	path {
+		fill: none;
+		stroke: var(--accent);
+		stroke-width: 2.5;
+		stroke-linejoin: round;
 	}
 </style>

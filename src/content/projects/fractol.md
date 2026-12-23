@@ -1,6 +1,6 @@
 ---
 title: "fract-ol"
-order: 2
+order: 8
 category: "Graphisme"
 summary: "Explorateur de fractales interactif, avec zoom en temps réel."
 stack: ["C", "MiniLibX"]

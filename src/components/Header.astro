@@ -15,8 +15,8 @@ import { withBase } from '../utils/url';
 
 <style>
 	header {
-		border-bottom: 1px solid var(--line);
-		background: var(--bg);
+		background: var(--sky);
+		--focus: var(--deep);
 	}
 	.bar {
 		display: flex;
@@ -24,24 +24,21 @@ import { withBase } from '../utils/url';
 		align-items: center;
 		justify-content: space-between;
 		gap: 0 1.5rem;
-		padding-block: 0.5rem;
+		padding-block: 0.75rem;
 	}
 	nav {
 		display: flex;
-		gap: 1.25rem;
+		gap: 1.5rem;
 	}
 	a {
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.75rem;
-		color: var(--text);
+		color: var(--deep);
+		font-weight: 600;
 		text-decoration: none;
 	}
 	a:hover {
-		color: var(--accent);
-	}
-	.name {
-		font-family: var(--font-mono);
-		font-weight: 700;
+		text-decoration: underline;
 	}
 </style>

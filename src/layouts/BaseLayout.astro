@@ -1,6 +1,5 @@
 ---
-import '@fontsource-variable/inter/wght.css';
-import '@fontsource-variable/jetbrains-mono/wght.css';
+import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
@@ -24,7 +23,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{fullTitle}</title>
 		<meta name="description" content={description} />
-		<meta name="theme-color" content="#0a1830" />
+		<meta name="theme-color" content="#2450d8" />
 		<meta property="og:type" content="website" />
 		<meta property="og:locale" content="fr_FR" />
 		<meta property="og:title" content={fullTitle} />
@@ -36,7 +35,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 	<body>
 		<a class="skip-link" href="#contenu">Aller au contenu</a>
 		<Header />
-		<main id="contenu" class="wrapper" tabindex="-1">
+		<main id="contenu" tabindex="-1">
 			<slot />
 		</main>
 		<Footer />

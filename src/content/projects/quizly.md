@@ -1,6 +1,6 @@
 ---
 title: "Quizly, ft_transcendence"
-order: 8
+order: 1
 category: "Web, projet d'équipe"
 summary: "Une application web de quiz, réalisée en équipe comme projet final du tronc commun."
 stack: ["Next.js", "Django REST Framework"]

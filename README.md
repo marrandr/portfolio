@@ -49,7 +49,10 @@ npm run preview
 4. Vérifier la page du projet avec `npm run dev`, puis publier.
 
 Le nom des fichiers est celui du projet : `push-swap`, `fractol`, `minishell`, `philosophers`, `cub3d`, `ft-irc`, `inception` ou `quizly`.
-Sans champ `video`, la page affiche « Démo vidéo à venir ».
+
+Trois projets attendent une vidéo : `quizly`, `cub3d` et `fractol`. Sans champ `video`, ils affichent « Démo vidéo à venir ». Sur l'accueil, l'image `poster` remplace ce cadre dès qu'elle est déclarée ; la vidéo se lit sur la page du projet.
+
+Les autres projets ont un schéma. Si on leur ajoute une vidéo, elle apparaît au-dessus du schéma sur leur page.
 
 ## Ajouter un lien vers le code ou une démo
 

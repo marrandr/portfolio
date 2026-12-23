@@ -1,6 +1,6 @@
 ---
 title: "cub3D"
-order: 5
+order: 4
 category: "Graphisme"
 summary: "Un moteur 3D en vue subjective inspiré de Wolfenstein 3D."
 stack: ["C", "MiniLibX"]

@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import Illustration from '../../components/Illustration.astro';
 import VideoSlot from '../../components/VideoSlot.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { withBase } from '../../utils/url';
@@ -13,50 +14,51 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, category, summary, stack, skills, video, poster, repo, demo } = project.data;
+const { title, category, summary, stack, skills, repo, demo } = project.data;
+const { illustration, caption, video, poster } = project.data;
 const { Content } = await render(project);
 ---
 
 <BaseLayout title={title} description={summary}>
 	<article>
-		<a class="back" href={withBase('#projets')}>Tous les projets</a>
 		<header>
-			<p class="category">{category}</p>
-			<h1>{title}</h1>
-			<p class="summary">{summary}</p>
+			<div class="wrapper">
+				<a class="back" href={withBase('#projets')}>Tous les projets</a>
+				<h1>{title}</h1>
+				<p class="category">{category}</p>
+				<p class="summary">{summary}</p>
+			</div>
 		</header>
 
-		<VideoSlot title={title} video={video} poster={poster} />
-
-		<div class="columns">
-			<section>
-				<h2>Le projet</h2>
-				<div class="prose"><Content /></div>
-				{
-					(repo || demo) && (
-						<div class="actions">
-							{repo && <a class="button" href={repo}>Voir le code</a>}
-							{demo && <a class="button" href={demo}>Voir la démo</a>}
-						</div>
-					)
-				}
-			</section>
-			<div class="specs">
+		<div class="wrapper content">
+			<div class="visual">
+				{(video || !illustration) && <VideoSlot title={title} video={video} poster={poster} />}
+				{illustration && <Illustration name={illustration} caption={caption} />}
+			</div>
+			<div class="text">
+				<section>
+					<h2>Le projet</h2>
+					<div class="prose"><Content /></div>
+					{
+						(repo || demo) && (
+							<div class="actions">
+								{repo && <a class="button" href={repo}>Voir le code</a>}
+								{demo && <a class="button" href={demo}>Voir la démo</a>}
+							</div>
+						)
+					}
+				</section>
 				{
 					stack.length > 0 && (
 						<section>
 							<h2>Stack</h2>
-							<ul class="tags">
-								{stack.map((item) => (
-									<li>{item}</li>
-								))}
-							</ul>
+							<p>{stack.join(', ')}</p>
 						</section>
 					)
 				}
 				<section>
 					<h2>Compétences</h2>
-					<ul class="tags">
+					<ul>
 						{skills.map((item) => <li>{item}</li>)}
 					</ul>
 				</section>
@@ -66,41 +68,52 @@ const { Content } = await render(project);
 </BaseLayout>
 
 <style>
-	article {
-		max-width: 60rem;
-		margin-inline: auto;
-		padding-top: 1.5rem;
+	header {
+		padding-block: 1.5rem clamp(2.5rem, 6vw, 4.5rem);
+		background: var(--blue);
 	}
 	.back {
 		display: inline-block;
 		padding-block: 0.6rem;
 	}
-	header {
-		margin-block: 1.5rem 2rem;
+	h1 {
+		margin-top: 1.5rem;
+		font-size: clamp(1.85rem, 8vw, 5.5rem);
 	}
 	.category {
-		margin-bottom: 0.5rem;
+		margin-top: 0.75rem;
 		color: var(--muted);
 	}
-	h1 {
-		font-size: clamp(1.9rem, 6vw, 3.25rem);
+	.summary {
+		max-width: 45ch;
+		margin-top: 1.5rem;
+		font-size: 1.35rem;
+		line-height: 1.5;
+	}
+	.content {
+		display: grid;
+		gap: 3rem 5rem;
+		padding-block: clamp(2.5rem, 7vw, 5rem);
+	}
+	.content > * {
+		min-width: 0;
+	}
+	.visual {
+		display: grid;
+		align-content: start;
+		gap: 2.5rem;
+	}
+	.text {
+		display: grid;
+		align-content: start;
+		gap: 2.25rem;
 	}
 	h2 {
-		font-size: 1.2rem;
-	}
-	.summary {
-		max-width: 55ch;
-		margin-top: 1rem;
-		font-size: 1.2rem;
-	}
-	.columns {
-		display: grid;
-		gap: 2.5rem 4rem;
-		margin-top: 2.5rem;
+		margin-bottom: 0.6rem;
+		font-size: 1.35rem;
 	}
 	.prose {
-		max-width: 65ch;
-		margin-top: 0.75rem;
+		max-width: 60ch;
 	}
 	.actions {
 		display: flex;
@@ -108,17 +121,16 @@ const { Content } = await render(project);
 		gap: 0.75rem;
 		margin-top: 1.5rem;
 	}
-	.specs {
-		display: grid;
-		align-content: start;
-		gap: 2rem;
+	ul {
+		margin: 0;
+		padding-left: 1.1rem;
 	}
-	.specs .tags {
-		margin-top: 0.75rem;
+	li::marker {
+		color: var(--accent);
 	}
-	@media (min-width: 48rem) {
-		.columns {
-			grid-template-columns: 3fr 2fr;
+	@media (min-width: 56rem) {
+		.content {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 		}
 	}
 </style>

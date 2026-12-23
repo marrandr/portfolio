@@ -1,0 +1,36 @@
+---
+const clients = [
+	{ name: 'Client A', x: 5, y: 10, joined: true },
+	{ name: 'Client B', x: 345, y: 10, joined: true },
+	{ name: 'Client C', x: 345, y: 280, joined: true },
+	{ name: 'Client D', x: 5, y: 280, joined: false },
+];
+---
+
+<svg viewBox="0 0 480 360" role="img" aria-label="Le client A envoie un message au serveur, qui le transmet aux clients B et C du même canal. Le client D reste connecté mais, hors du canal, ne le reçoit pas.">
+	<defs>
+		<marker id="irc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+			<path class="tip" d="M0 0 10 5 0 10z"></path>
+		</marker>
+	</defs>
+	<path class="hot" d="M126 82 182 126" marker-end="url(#irc-arrow)"></path>
+	<path class="hot" d="M296 128 352 84" marker-end="url(#irc-arrow)"></path>
+	<path class="hot" d="M296 232 352 276" marker-end="url(#irc-arrow)"></path>
+	<path class="line dashed" d="M184 232 128 278"></path>
+	<circle class="box" cx="240" cy="180" r="74"></circle>
+	<text class="strong big" x="240" y="180">Serveur</text>
+	<text class="soft" x="240" y="207">poll</text>
+	{
+		clients.map(({ name, x, y, joined }) => (
+			<g>
+				<rect class="box" x={x} y={y} width="130" height="70" rx="6" />
+				<text class="strong" x={x + 65} y={y + 31}>
+					{name}
+				</text>
+				<text class={joined ? 'hot-text' : 'soft'} x={x + 65} y={y + 56}>
+					{joined ? '#canal' : 'hors canal'}
+				</text>
+			</g>
+		))
+	}
+</svg>

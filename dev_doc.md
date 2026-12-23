@@ -7,7 +7,7 @@ Ce document s'adresse à toute personne qui modifie le code du portfolio. Pour l
 - Astro 7, sortie 100 % statique, sans backend.
 - CSS simple : styles communs dans `global.css`, le reste dans chaque composant.
 - Aucun JavaScript côté client.
-- Polices Inter et JetBrains Mono hébergées avec le site (paquets `@fontsource-variable`).
+- Police Archivo hébergée avec le site (paquet `@fontsource-variable/archivo`).
 
 ## Organisation
 
@@ -19,8 +19,9 @@ Ce document s'adresse à toute personne qui modifie le code du portfolio. Pour l
 | `src/data/site.ts` | Nom, rôle, description et contacts |
 | `src/utils/url.ts` | `withBase()`, qui préfixe les chemins internes |
 | `src/layouts/BaseLayout.astro` | Structure HTML, métadonnées, en-tête et pied de page |
-| `src/components/` | `Header`, `Hero`, `ProjectCard`, `VideoSlot`, `Footer` |
-| `src/pages/index.astro` | Accueil : présentation et grille des projets |
+| `src/components/` | `Header`, `Hero`, `ProjectCard`, `Illustration`, `VideoSlot`, `Footer` |
+| `src/components/illustrations/` | Un schéma SVG par projet sans vidéo |
+| `src/pages/index.astro` | Accueil : présentation et liste des projets |
 | `src/pages/projects/[...slug].astro` | Page de détail, générée pour chaque projet |
 | `src/pages/404.astro` | Page introuvable |
 | `src/styles/global.css` | Couleurs, polices et styles partagés |
@@ -35,20 +36,22 @@ Le nom du fichier donne l'URL : `push-swap.md` devient `/portfolio/projects/push
 | Champ | Type | Obligatoire | Usage |
 | --- | --- | --- | --- |
 | `title` | texte | oui | Titre |
-| `order` | entier positif | oui | Position dans la grille |
+| `order` | entier positif | oui | Position sur l'accueil |
 | `category` | texte | oui | Catégorie |
-| `summary` | texte | oui | Résumé de la carte, repris sur la page de détail |
+| `summary` | texte | oui | Résumé sur l'accueil, repris sur la page de détail |
 | `stack` | liste | oui | Technologies ; une liste vide masque le bloc |
 | `skills` | liste | oui | Compétences, sur la page de détail |
+| `illustration` | nom de schéma | non | Schéma affiché à la place de l'emplacement vidéo |
+| `caption` | texte | non | Ce que le projet a appris, sous le schéma |
 | `video` | texte | non | Chemin depuis `public/`, ex. `videos/push-swap.mp4` |
 | `poster` | texte | non | Image affichée avant la lecture |
 | `repo` | URL | non | Bouton « Voir le code » |
 | `demo` | URL | non | Bouton « Voir la démo » |
-| `featured` | booléen | non | Carte plus large (`false` par défaut) |
+| `featured` | booléen | non | Projet affiché en plus grand (`false` par défaut) |
 
 Un champ inconnu ou d'un mauvais type fait échouer le build. En revanche, l'existence des fichiers `video` et `poster` n'est pas vérifiée : il faut contrôler la page.
 
-Pour ajouter un projet, créer un fichier dans `src/content/projects/`. La carte et la page sont générées automatiquement.
+Pour ajouter un projet, créer un fichier dans `src/content/projects/`. La bande sur l'accueil et la page sont générées automatiquement.
 
 ## Liens et `base`
 
@@ -65,16 +68,29 @@ Si le dépôt change de nom, modifier `base` dans `astro.config.mjs`. Avec un do
 
 ## Design
 
-Les couleurs et les polices sont des variables CSS en haut de `global.css`. La carte `ProjectCard` reprend la forme d'un ticket : la classe `.seam` dessine la perforation et ses encoches.
+Chaque projet occupe une bande pleine largeur, sans grille de cartes. Le bleu s'assombrit d'une bande à l'autre : `index.astro` transmet `depth` à `ProjectCard`, qui mélange `--blue` et `--deep`. L'en-tête, la présentation et le contact sont en bleu clair (`--sky`).
 
-La grille a une colonne sur mobile, deux à partir de 42rem et trois à partir de 64rem. La carte `featured` occupe deux colonnes. Sur deux colonnes, la carte qui la précède s'élargit si elle laisserait un trou.
+Les couleurs sont des variables CSS en haut de `global.css`. La police est Archivo, élargie (`font-stretch: 125%`) pour les titres.
+
+### Schémas
+
+Les schémas sont des SVG écrits à la main dans `src/components/illustrations/`. Le blanc montre la structure, le jaune ce qui circule ou ce qui est actif. Leurs styles communs sont dans `Illustration.astro`.
+
+Pour en ajouter un :
+
+1. créer le composant SVG, avec `role="img"` et un `aria-label` qui décrit le schéma ;
+2. l'ajouter à la liste `drawings` de `Illustration.astro` ;
+3. ajouter son nom à l'`enum` `illustration` de `content.config.ts` ;
+4. renseigner `illustration` et `caption` dans le fichier du projet.
+
+Garder une largeur de `viewBox` de 480 et des textes d'au moins 19 px, pour rester lisible sur mobile.
 
 À préserver lors d'une modification :
 
 - affichage sans défilement horizontal à 360 px ;
 - focus visible et lien « Aller au contenu » ;
 - animations uniquement sous `prefers-reduced-motion: no-preference` ;
-- un seul lien par carte, étendu à toute sa surface.
+- contraste suffisant du texte sur toutes les bandes.
 
 ## Vérifier avant de publier
 
