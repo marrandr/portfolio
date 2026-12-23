@@ -1,14 +1,15 @@
 :root {
 	color-scheme: dark;
-	--sky: #a9c8ff;
-	--blue: #2247c9;
-	--deep: #071033;
-	--bg: #0c1a52;
-	--text: #ffffff;
-	--muted: #cddcff;
-	--accent: #ffd84d;
-	--focus: var(--accent);
-	--font: 'Archivo Variable', system-ui, sans-serif;
+	--bg: #081430;
+	--panel: rgb(20 41 86 / 72%);
+	--line: rgb(150 185 245 / 24%);
+	--line-strong: rgb(150 185 245 / 60%);
+	--text: #f1f5ff;
+	--muted: #b4c6e8;
+	--accent: #f7bd6c;
+	--radius: 1rem;
+	--font: 'DM Sans Variable', system-ui, sans-serif;
+	--font-title: 'Instrument Serif', Georgia, serif;
 }
 
 *,
@@ -18,26 +19,26 @@
 }
 
 html {
+	background: var(--bg);
+	scroll-padding-top: 5.5rem;
 	text-size-adjust: 100%;
 }
 
 body {
 	margin: 0;
-	background: var(--bg);
 	color: var(--text);
 	font-family: var(--font);
 	font-size: 1.0625rem;
-	line-height: 1.6;
+	line-height: 1.55;
 }
 
 h1,
 h2,
 h3 {
 	margin: 0;
-	font-stretch: 125%;
-	font-weight: 800;
-	line-height: 1.05;
-	letter-spacing: -0.02em;
+	font-family: var(--font-title);
+	font-weight: 400;
+	line-height: 1.08;
 	overflow-wrap: break-word;
 }
 
@@ -57,16 +58,16 @@ video {
 
 a {
 	color: var(--accent);
-	text-decoration-thickness: 2px;
+	text-decoration-thickness: 1px;
 	text-underline-offset: 0.25em;
 }
 
 a:hover {
-	text-decoration-thickness: 4px;
+	text-decoration-thickness: 2px;
 }
 
 :focus-visible {
-	outline: 3px solid var(--focus);
+	outline: 3px solid var(--accent);
 	outline-offset: 3px;
 }
 
@@ -76,18 +77,24 @@ main:focus {
 
 .wrapper {
 	width: 100%;
-	max-width: 80rem;
+	max-width: 76rem;
 	margin-inline: auto;
-	padding-inline: clamp(1rem, 4vw, 2.5rem);
+	padding-inline: clamp(1rem, 3vw, 1.5rem);
+}
+
+.panel {
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--panel);
 }
 
 .button {
-	--focus: var(--blue);
 	display: inline-block;
-	padding: 0.75rem 1.4rem;
+	padding: 0.6rem 1.3rem;
+	border-radius: 2rem;
 	background: var(--accent);
-	color: var(--deep);
-	font-weight: 700;
+	color: var(--bg);
+	font-weight: 650;
 	text-decoration: none;
 }
 
@@ -96,13 +103,14 @@ main:focus {
 }
 
 .skip-link {
-	position: absolute;
+	position: fixed;
 	top: 0.5rem;
 	left: 0.5rem;
 	z-index: 10;
 	padding: 0.6rem 1rem;
-	background: var(--deep);
-	color: var(--text);
+	border-radius: 2rem;
+	background: var(--text);
+	color: var(--bg);
 	transform: translateY(-200%);
 }
 

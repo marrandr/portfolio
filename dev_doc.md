@@ -7,7 +7,7 @@ Ce document s'adresse à toute personne qui modifie le code du portfolio. Pour l
 - Astro 7, sortie 100 % statique, sans backend.
 - CSS simple : styles communs dans `global.css`, le reste dans chaque composant.
 - Aucun JavaScript côté client.
-- Police Archivo hébergée avec le site (paquet `@fontsource-variable/archivo`).
+- Polices Instrument Serif et DM Sans hébergées avec le site (paquets Fontsource).
 
 ## Organisation
 
@@ -19,7 +19,7 @@ Ce document s'adresse à toute personne qui modifie le code du portfolio. Pour l
 | `src/data/site.ts` | Nom, rôle, description et contacts |
 | `src/utils/url.ts` | `withBase()`, qui préfixe les chemins internes |
 | `src/layouts/BaseLayout.astro` | Structure HTML, métadonnées, en-tête et pied de page |
-| `src/components/` | `Header`, `Hero`, `ProjectCard`, `Illustration`, `VideoSlot`, `Footer` |
+| `src/components/` | `Header`, `Hero`, `ProjectCard`, `Illustration`, `VideoSlot`, `Stars`, `Footer` |
 | `src/components/illustrations/` | Un schéma SVG par projet sans vidéo |
 | `src/pages/index.astro` | Accueil : présentation et liste des projets |
 | `src/pages/projects/[...slug].astro` | Page de détail, générée pour chaque projet |
@@ -51,7 +51,7 @@ Le nom du fichier donne l'URL : `push-swap.md` devient `/portfolio/projects/push
 
 Un champ inconnu ou d'un mauvais type fait échouer le build. En revanche, l'existence des fichiers `video` et `poster` n'est pas vérifiée : il faut contrôler la page.
 
-Pour ajouter un projet, créer un fichier dans `src/content/projects/`. La bande sur l'accueil et la page sont générées automatiquement.
+Pour ajouter un projet, créer un fichier dans `src/content/projects/`. La carte et la page sont générées automatiquement.
 
 ## Liens et `base`
 
@@ -68,13 +68,17 @@ Si le dépôt change de nom, modifier `base` dans `astro.config.mjs`. Avec un do
 
 ## Design
 
-Chaque projet occupe une bande pleine largeur, sans grille de cartes. Le bleu s'assombrit d'une bande à l'autre : `index.astro` transmet `depth` à `ProjectCard`, qui mélange `--blue` et `--deep`. L'en-tête, la présentation et le contact sont en bleu clair (`--sky`).
+Ambiance de ciel étoilé en bleu marine, avec des panneaux translucides et un accent ambré.
 
-Les couleurs sont des variables CSS en haut de `global.css`. La police est Archivo, élargie (`font-stretch: 125%`) pour les titres.
+- `Stars.astro` dessine les étoiles au build, avec une graine fixe. Elles glissent au défilement en CSS (`animation-timeline`), sans JavaScript. Un navigateur qui ne le gère pas affiche un ciel fixe.
+- Les couleurs et les polices sont des variables CSS en haut de `global.css` : Instrument Serif pour les titres, DM Sans pour le texte.
+- La classe `.panel` donne leur fond et leur bordure aux cartes et aux encadrés.
+- Les projets s'affichent sur une colonne, puis deux à partir de 42rem et trois à partir de 62rem. Le projet `featured` occupe deux colonnes.
+- Toute la carte est cliquable, avec un seul lien au clavier.
 
 ### Schémas
 
-Les schémas sont des SVG écrits à la main dans `src/components/illustrations/`. Le blanc montre la structure, le jaune ce qui circule ou ce qui est actif. Leurs styles communs sont dans `Illustration.astro`.
+Les schémas sont des SVG écrits à la main dans `src/components/illustrations/`. Sur l'accueil, ils servent de vignette ; la légende `caption` n'apparaît que sur la page du projet. Le blanc montre la structure, l'ambre ce qui circule ou ce qui est actif. Leurs styles communs sont dans `Illustration.astro`.
 
 Pour en ajouter un :
 
@@ -90,7 +94,7 @@ Garder une largeur de `viewBox` de 480 et des textes d'au moins 19 px, pour rest
 - affichage sans défilement horizontal à 360 px ;
 - focus visible et lien « Aller au contenu » ;
 - animations uniquement sous `prefers-reduced-motion: no-preference` ;
-- contraste suffisant du texte sur toutes les bandes.
+- contraste suffisant du texte sur les panneaux.
 
 ## Vérifier avant de publier
 

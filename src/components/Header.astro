@@ -4,41 +4,81 @@ import { withBase } from '../utils/url';
 ---
 
 <header>
-	<div class="wrapper bar">
-		<a class="name" href={withBase()}>{site.name}</a>
-		<nav aria-label="Navigation principale">
-			<a href={withBase('#projets')}>Projets</a>
-			<a href="#contact">Contact</a>
-		</nav>
-	</div>
+	<a class="name" href={withBase()}>{site.name}</a>
+	<nav aria-label="Navigation principale">
+		<a href={withBase('#projets')}>Projets</a>
+		<a class="button" href="#contact">Contact</a>
+	</nav>
+	<span class="progress" aria-hidden="true"></span>
 </header>
 
 <style>
 	header {
-		background: var(--sky);
-		--focus: var(--deep);
-	}
-	.bar {
+		position: sticky;
+		top: 0.75rem;
+		z-index: 5;
 		display: flex;
-		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
-		gap: 0 1.5rem;
-		padding-block: 0.75rem;
+		gap: 1rem;
+		width: min(100% - 1.5rem, 74rem);
+		min-height: 3.5rem;
+		margin: 0.75rem auto 0;
+		padding: 0.4rem 0.5rem 0.4rem 1.4rem;
+		overflow: hidden;
+		border: 1px solid var(--line);
+		border-radius: 2rem;
+		background: rgb(12 27 60 / 82%);
+		backdrop-filter: blur(14px);
 	}
 	nav {
 		display: flex;
-		gap: 1.5rem;
+		align-items: center;
+		gap: 1.25rem;
 	}
-	a {
+	a:not(.button) {
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.75rem;
-		color: var(--deep);
-		font-weight: 600;
+		color: var(--text);
 		text-decoration: none;
 	}
-	a:hover {
-		text-decoration: underline;
+	a:not(.button):hover {
+		color: var(--accent);
+	}
+	/* overflow: hidden couperait un contour extérieur */
+	a:focus-visible {
+		outline-offset: -3px;
+	}
+	.button:focus-visible {
+		outline-color: var(--bg);
+	}
+	.name {
+		font-family: var(--font-title);
+		font-size: 1.5rem;
+		white-space: nowrap;
+	}
+	.progress {
+		display: none;
+	}
+	@supports (animation-timeline: scroll()) {
+		.progress {
+			position: absolute;
+			inset: auto 1.5rem 0;
+			display: block;
+			height: 2px;
+			background: var(--accent);
+			transform-origin: left;
+			/* Pas de raccourci `animation` : la minification le rendrait invalide */
+			animation-name: progress;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: scroll(root);
+		}
+	}
+	@keyframes progress {
+		from {
+			transform: scaleX(0);
+		}
 	}
 </style>

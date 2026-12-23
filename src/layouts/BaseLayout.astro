@@ -1,8 +1,10 @@
 ---
-import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/dm-sans/wght.css';
+import '@fontsource/instrument-serif/400.css';
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import Stars from '../components/Stars.astro';
 import { site } from '../data/site';
 import { withBase } from '../utils/url';
 
@@ -23,7 +25,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{fullTitle}</title>
 		<meta name="description" content={description} />
-		<meta name="theme-color" content="#2450d8" />
+		<meta name="theme-color" content="#081430" />
 		<meta property="og:type" content="website" />
 		<meta property="og:locale" content="fr_FR" />
 		<meta property="og:title" content={fullTitle} />
@@ -34,6 +36,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 	</head>
 	<body>
 		<a class="skip-link" href="#contenu">Aller au contenu</a>
+		<Stars />
 		<Header />
 		<main id="contenu" tabindex="-1">
 			<slot />

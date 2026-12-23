@@ -4,14 +4,14 @@ import photo from '../assets/marrandr_profil.png';
 import { site } from '../data/site';
 ---
 
-<section>
-	<div class="wrapper hero">
+<section class="wrapper hero">
+	<div>
 		<h1>{site.name}</h1>
-		<div class="text">
-			<p class="role">{site.role}</p>
-			<p>J’ai terminé le tronc commun. Voici les projets que j’y ai réalisés.</p>
-			<a class="button" href="#projets">Voir les projets</a>
-		</div>
+		<p class="role">{site.role}</p>
+		<p class="intro">J’ai terminé le tronc commun. Voici les projets que j’y ai réalisés.</p>
+		<a class="button" href="#projets">Voir les projets</a>
+	</div>
+	<div class="portrait">
 		<Image
 			src={photo}
 			alt={`Portrait de ${site.name}`}
@@ -20,55 +20,87 @@ import { site } from '../data/site';
 			loading="eager"
 			fetchpriority="high"
 		/>
+		<span class="orbit" aria-hidden="true"></span>
 	</div>
 </section>
 
 <style>
-	section {
-		background: var(--sky);
-		color: var(--deep);
-	}
 	.hero {
 		display: grid;
-		gap: 2rem;
-		padding-top: clamp(2rem, 6vw, 4rem);
+		gap: 2.5rem;
+		padding-block: clamp(3rem, 8vw, 6rem);
 	}
 	h1 {
-		font-size: clamp(2.6rem, 12.2vw, 9.5rem);
-		line-height: 0.95;
-		letter-spacing: -0.03em;
-	}
-	.text {
-		max-width: 36rem;
-		font-size: 1.25rem;
+		font-size: clamp(3.25rem, 9vw, 6rem);
 	}
 	.role {
-		margin-bottom: 0.75rem;
-		font-weight: 700;
+		margin-top: 0.75rem;
+		color: var(--accent);
+		font-family: var(--font-title);
+		font-size: clamp(1.5rem, 3.5vw, 2rem);
+		line-height: 1.25;
 	}
-	.button {
-		margin-block: 1.75rem 0;
+	.intro {
+		max-width: 40ch;
+		margin-block: 1.25rem 2rem;
+		font-size: 1.125rem;
 	}
-	/* Portrait teinté en bleu, posé sur le bord de la section */
+	.portrait {
+		position: relative;
+		order: -1;
+		width: clamp(10rem, 26vw, 17rem);
+		margin: 1.25rem;
+	}
 	img {
-		width: min(18rem, 70vw);
+		width: 100%;
 		height: auto;
-		filter: grayscale(1) contrast(1.1);
-		mix-blend-mode: multiply;
+		border-radius: 50%;
+	}
+	/* Une orbite et ses deux points autour du portrait */
+	.orbit {
+		position: absolute;
+		inset: -1.25rem;
+		border: 1px dashed var(--line-strong);
+		border-radius: 50%;
+	}
+	.orbit::before,
+	.orbit::after {
+		content: '';
+		position: absolute;
+		border-radius: 50%;
+	}
+	.orbit::before {
+		top: calc(14.65% - 7px);
+		left: calc(85.35% - 7px);
+		width: 14px;
+		height: 14px;
+		background: var(--accent);
+	}
+	.orbit::after {
+		top: calc(85.35% - 4px);
+		left: calc(14.65% - 4px);
+		width: 8px;
+		height: 8px;
+		background: var(--text);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.orbit {
+			animation: orbit 60s linear infinite;
+		}
+	}
+	@keyframes orbit {
+		to {
+			transform: rotate(1turn);
+		}
 	}
 	@media (min-width: 48rem) {
 		.hero {
 			grid-template-columns: 1fr auto;
-			column-gap: 4rem;
+			align-items: center;
+			gap: 4rem;
 		}
-		h1 {
-			grid-column: 1 / -1;
-		}
-		.text {
-			padding-bottom: 3.5rem;
-		}
-		img {
-			align-self: end;
+		.portrait {
+			order: 0;
 		}
 	}
 </style>

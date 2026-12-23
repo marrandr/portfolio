@@ -6,99 +6,138 @@ import VideoSlot from './VideoSlot.astro';
 
 interface Props {
 	project: CollectionEntry<'projects'>;
-	/** Position dans la page, de 0 (bleu vif) à 1 (bleu nuit). */
-	depth: number;
 }
 
-const { project, depth } = Astro.props;
-const { title, category, summary, stack, featured, illustration, caption, poster } = project.data;
+const { project } = Astro.props;
+const { title, category, summary, stack, featured, illustration, poster } = project.data;
 ---
 
-<article class:list={{ featured }} style={`--depth: ${Math.round(depth * 100)}%`}>
-	<div class="wrapper inner">
-		{featured && <h3>{title}</h3>}
-		<div class="text">
-			{!featured && <h3>{title}</h3>}
-			<p class="category">{category}</p>
-			<p class="summary">{summary}</p>
-			{stack.length > 0 && <p class="stack">{stack.join(', ')}</p>}
-			<a href={withBase(`projects/${project.id}/`)}>
-				Voir le projet<span class="visually-hidden"> {title}</span>
-			</a>
-		</div>
-		<div class="visual">
-			{
-				illustration ? (
-					<Illustration name={illustration} caption={caption} />
-				) : poster ? (
-					<img src={withBase(poster)} alt={`Aperçu de ${title}`} loading="lazy" />
-				) : (
-					<VideoSlot title={title} />
-				)
-			}
-		</div>
+<article class:list={['panel', { featured }]}>
+	<div class="visual">
+		{
+			illustration ? (
+				<Illustration name={illustration} />
+			) : poster ? (
+				<img src={withBase(poster)} alt={`Aperçu de ${title}`} loading="lazy" />
+			) : (
+				<VideoSlot title={title} />
+			)
+		}
+	</div>
+	<div class="text">
+		<p class="category">{category}</p>
+		<h3>{title}</h3>
+		<p class="summary">{summary}</p>
+		{stack.length > 0 && <p class="stack">{stack.join(', ')}</p>}
+		<a href={withBase(`projects/${project.id}/`)}>
+			Voir le projet<span class="visually-hidden"> {title}</span>
+		</a>
 	</div>
 </article>
 
 <style>
 	article {
-		background: color-mix(in oklab, var(--deep) var(--depth), var(--blue));
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		overflow: hidden;
 	}
-	.inner {
+	.visual {
 		display: grid;
-		gap: 2.5rem;
-		padding-block: clamp(3rem, 8vw, 6rem);
+		grid-template-rows: minmax(0, 1fr);
+		align-items: center;
+		min-height: 0;
+		aspect-ratio: 4 / 3;
+		padding: 1rem;
+		border-bottom: 1px solid var(--line);
+		background: rgb(4 12 32 / 45%);
 	}
-	.inner > * {
+	.visual > :global(*) {
 		min-width: 0;
 	}
-	h3 {
-		font-size: clamp(2rem, 5.5vw, 3.5rem);
+	/* Le schéma tient toujours entier dans la vignette */
+	.visual :global(figure),
+	.visual :global(figure svg) {
+		height: 100%;
+		min-height: 0;
 	}
-	.category {
-		margin-top: 0.6rem;
-		color: var(--muted);
-	}
-	.summary {
-		max-width: 34ch;
-		margin-top: 1.5rem;
-		font-size: 1.25rem;
-		line-height: 1.5;
-	}
-	.stack {
-		margin-top: 1rem;
-		color: var(--muted);
-	}
-	a {
-		display: inline-block;
-		margin-top: 1.25rem;
-		padding-block: 0.5rem;
-		font-weight: 700;
-	}
-	img {
+	.visual img {
 		width: 100%;
 		aspect-ratio: 16 / 9;
 		object-fit: cover;
+		border-radius: 0.5rem;
 	}
-	.featured .inner {
-		row-gap: 1.5rem;
+	.text {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		padding: 1.25rem 1.4rem 1rem;
 	}
-	.featured h3 {
-		font-size: clamp(1.85rem, 8vw, 6rem);
+	.category,
+	.stack {
+		color: var(--muted);
+		font-size: 0.925rem;
 	}
-	@media (min-width: 56rem) {
-		.inner {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 32rem);
-			align-items: center;
-			gap: 5rem;
+	h3 {
+		margin-top: 0.15rem;
+		font-size: 2rem;
+	}
+	.summary {
+		margin-block: 0.6rem 0.75rem;
+	}
+	a {
+		align-self: flex-start;
+		margin-top: auto;
+		padding-block: 0.9rem 0.5rem;
+		font-weight: 600;
+	}
+	/* Toute la carte est cliquable, avec un seul lien au clavier */
+	a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	a:focus-visible {
+		outline: none;
+	}
+	article:has(a:focus-visible) {
+		outline: 3px solid var(--accent);
+		outline-offset: 3px;
+	}
+	article:hover {
+		border-color: var(--accent);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		article {
+			transition:
+				border-color 150ms,
+				transform 150ms;
 		}
-		/* Projet mis en avant : titre sur toute la largeur, vidéo plus grande */
-		.featured .inner {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 42rem);
-			gap: 2.5rem 4rem;
+		article:hover {
+			transform: translateY(-3px);
+		}
+	}
+	/* Projet mis en avant : deux colonnes, texte à côté du visuel */
+	@media (min-width: 42rem) {
+		.featured {
+			flex-direction: row-reverse;
+		}
+		.featured .visual {
+			flex: 0 0 56%;
+			aspect-ratio: auto;
+			border-bottom: 0;
+			border-left: 1px solid var(--line);
+		}
+		.featured .text {
+			justify-content: center;
+			padding: 1.75rem;
 		}
 		.featured h3 {
-			grid-column: 1 / -1;
+			font-size: 2.5rem;
+		}
+		.featured a {
+			margin-top: 0;
 		}
 	}
 </style>
